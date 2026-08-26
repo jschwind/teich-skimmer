@@ -1,0 +1,256 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #eee;
+    min-height: 100vh;
+    padding: 20px 20px 46px 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    text-align: center;
+}
+
+.status-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px 20px 10px 20px;
+    margin-bottom: 30px;
+    border-left: 4px solid #28a745;
+    border-right: 4px solid #28a745;
+}
+
+.status-text {
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.status-text.active {
+    color: #28a745; /* grün */
+}
+
+.status-text.inactive {
+    color: #dc3545; /* rot */
+}
+
+.status-inactive {
+    border-left-color: #dc3545;
+    border-right-color: #dc3545;
+}
+.btn {
+    display: inline-block;
+    font-weight: 400;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    user-select: none;
+    border: 1px solid transparent;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.btn-danger {
+    color: #fff;
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+.btn-success {
+    color: #fff;
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.loading {
+    display: none;
+    margin: 20px 0;
+}
+
+.spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #3498db;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.alert {
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    display: none;
+}
+
+.alert-success {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+
+.alert-danger {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+.icon {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.wave-animation {
+    animation: wave 2s ease-in-out infinite;
+}
+
+@keyframes wave {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+/* PWA optimizations */
+@media (max-width: 480px) {
+    .container {
+        margin: 10px;
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    }
+
+    .container {
+        background: #2c3e50;
+        color: #ecf0f1;
+    }
+
+    .header h1 {
+        color: #ecf0f1;
+    }
+
+    .status-card {
+        background: #34495e;
+    }
+}
+
+.active {
+    border-left-color: #28a745 !important;
+    border-right-color: #28a745 !important;
+    background-color: #e9f8ef !important;
+    color: #155724 !important;
+}
+
+.inactive {
+    border-left-color: #dc3545 !important;
+    border-right-color: #dc3545 !important;
+    background-color: #fbeaea !important;
+    color: #721c24 !important;
+}
+
+/* Zeitstempel unter dem Status */
+.timestamp {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Statusleiste unten */
+.poll-status {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    text-align: center;
+    background: #6c757d;
+    color: #fff;
+    z-index: 1000;
+}
+
+.poll-status.ok {
+    background: #28a745;
+}
+
+.poll-status.error {
+    background: #dc3545;
+}
+
+.poll-status.stale {
+    background: #ffc107;
+    color: #212529;
+}
+
+.offline-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1002;
+    padding: 10px 16px;
+    background: #3A78A2;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+body.is-offline {
+    padding-top: 66px;
+}
+
+body.is-offline .btn {
+    pointer-events: none;
+    opacity: 0.55;
+}

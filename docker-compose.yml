@@ -1,0 +1,31 @@
+services:
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:80"
+    environment:
+      - WEB_DOCUMENT_ROOT=/app/public
+      - PAUSE_MINUTES=${PAUSE_MINUTES:-30}
+      - APP_TITLE=${APP_TITLE:-Teich-Skimmer}
+      - PHP_MEMORY_LIMIT=256M
+      - PHP_MAX_EXECUTION_TIME=60
+    volumes:
+      - ./app/public:/app/public:ro
+      - share:/share
+
+  sync:
+    build: .
+    restart: unless-stopped
+    entrypoint: ["php", "/app/sync.php"]
+    environment:
+      - HA_URL=${HA_URL}
+      - HA_TOKEN=${HA_TOKEN}
+      - SKIMMER_ENTITY_ID=${SKIMMER_ENTITY_ID}
+      - PAUSE_MINUTES=${PAUSE_MINUTES:-30}
+    volumes:
+      - ./app:/app:ro
+      - share:/share
+
+volumes:
+  share:
